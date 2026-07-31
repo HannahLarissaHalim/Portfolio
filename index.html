@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Hannah Larissa Halim | Portofolio </title>
+<meta name="description" content="Portfolio of Hannah Larissa Halim, a fifth-semester Informatics Engineering student at Universitas Tarumanagara">
+
+<!-- font dari google fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- file css terpisah, semua styling ada di sini -->
+<link rel="stylesheet" href="style.css">
+
+<!-- three.js dipakai buat bentuk 3d yang melayang di halaman home -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+
+<!-- kursor custom yang ngikutin mouse -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- wadah kosong buat angka biner/bintang yang melayang di background, diisi otomatis lewat script.js -->
+<div class="float-bg" id="floatBg"></div>
+
+<!-- navigasi atas -->
+<header>
+  <nav class="tabs" id="tabs">
+
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="tab-menu" id="tabMenu">
+        <button data-target="home" class="active">Home</button>
+        <button data-target="experience">Experience</button>
+        <button data-target="projects">Projects</button>
+        <button data-target="contact">Contact</button>
+
+        <div class="tab-underline" id="underline"></div>
+    </div>
+
+</nav>
+</header>
+
+<!-- isi halaman, satu halaman panjang yang bisa di scroll -->
+<main>
+
+  <!-- home -->
+  <section class="panel" id="home">
+    <div class="hero-inner">
+      <div class="hero-grid">
+
+        <div class="hero-text">
+          <div class="hero-intro">
+
+              <div class="terminal-intro">
+                  <p class="linux-prompt">
+
+                      <span class="prompt-user">hannah@portfolio</span>
+
+                      <span class="prompt-location">:~$</span>
+
+                      <span class="command-wrapper">
+                          <span class="typed-command">whoami</span>
+                      </span>
+
+                      <span class="terminal-cursor">▋</span>
+
+                  </p>
+              </div>
+
+              <div class="hero-title">
+                  <h1 class="name">
+                      Hannah Larissa
+                      <span>Halim</span>
+                  </h1>
+              </div>
+
+          </div>
+          <p class="role-line">
+            I'm a fifth-semester Informatics Engineering student who enjoys building web applications
+            and is currently working toward a career in full-stack development while exploring AI engineering.
+          </p>
+
+          <div class="hero-actions">
+            <div class="resume-trigger">
+              <!-- tombol bintang, klik buat buka resume.pdf di tab baru -->
+              <button class="star-btn" id="resumeStarBtn" aria-label="Open résumé PDF">
+                <span class="ring r1"></span>
+                <span class="ring r2"></span>
+                <span class="star-icon">★</span>
+              </button>
+              <span class="resume-label">Tap the star to open my CV</span>
+            </div>
+            <button class="btn" data-target="projects">See Projects</button>
+          </div>
+        </div>
+
+        <!-- kartu kode kecil di samping nama, isinya status hannah sekarang, kayak file .js -->
+        <div class="status-card-wrap">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <span class="deco-star s1" aria-hidden="true">✦</span>
+          <span class="deco-star s2" aria-hidden="true">✧</span>
+          <div class="status-card" data-tilt>
+            <div class="status-card-bar">
+              <span class="status-dot dot-a"></span>
+              <span class="status-dot dot-b"></span>
+              <span class="status-dot dot-c"></span>
+              <span class="status-filename">status.js</span>
+            </div>
+            <pre class="status-code"><code><span class="tok-kw">const</span> <span class="tok-var">hannahStatus</span> <span class="tok-op">=</span> <span class="tok-brace">{</span>
+  <span class="tok-key">building</span><span class="tok-op">:</span> <span class="tok-str">"Personal Projects"</span><span class="tok-punc">,</span>
+  <span class="tok-key">learning</span><span class="tok-op">:</span> <span class="tok-str">"System Design"</span><span class="tok-punc">,</span>
+  <span class="tok-key">exploring</span><span class="tok-op">:</span> <span class="tok-bracket">[</span>
+    <span class="tok-str">"Deep Learning"</span>,
+    <span class="tok-str">"Natural Language Processing"</span>,
+    <span class="tok-str">"Computer Vision"</span>
+  <span class="tok-bracket">]</span>
+<span class="tok-brace">}</span><span class="tok-punc">;</span>
+</code></pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- experience -->
+  <section class="panel" id="experience">
+    <!-- simbol matematika yang melayang pelan di belakang, dekorasi aja -->
+    <div class="floaty-symbols" aria-hidden="true">
+      <span style="left:6%; top:10%;">∑</span>
+      <span style="left:88%; top:16%;">π</span>
+      <span style="left:92%; top:60%;">√</span>
+      <span style="left:4%; top:70%;">{ }</span>
+      <span style="left:50%; top:4%;">∞</span>
+    </div>
+
+    <div class="section-head reveal">
+      <h2>TA for three courses, around 150 students.</h2>
+      <p>Tap a certificate to preview it.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item reveal" data-tone="a">
+        <div class="timeline-node"></div>
+        <div class="timeline-date">August 2025 — June 2026</div>
+        <div class="timeline-card" data-tilt>
+          <h3>Teaching Assistant</h3>
+          <div class="exp-org">Informatics Engineering Department, Tarumanagara University</div>
+          <div class="exp-courses">CALCULUS, ALGEBRA &amp; DISCRETE MATHEMATICS, NUMERICAL METHOD</div>
+          <ul>
+            <li>Conducted lab sessions based on lecture materials.</li>
+            <li>Prepared lab exercises and quizzes to reinforce key concepts.</li>
+            <li>Evaluated students' lab work and quizzes, providing constructive feedback.</li>
+            <li>Guided students in solving problems and understanding difficult concepts.</li>
+          </ul>
+          <div class="cert-row">
+            <div class="cert-chip tone-a" data-pdf="certificates/SKPI_AsdosGJ2526_535240015.pdf">
+              <span class="c-title">TA Certificate [Calculus]</span>
+              <span class="c-date">August 2025 — December 2025</span>
+            </div>
+
+            <div class="cert-chip tone-b" data-pdf="certificates/SKPI_AsdosGN2526_535240015.pdf">
+              <span class="c-title">TA Certificate [Algebra & Discrete Mathematics and Numerical Method]</span>
+              <span class="c-date">February 2026 — June 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-tone="c">
+        <div class="timeline-node"></div>
+        <div class="timeline-date">Nov 2025, Jun 2026</div>
+        <div class="timeline-card" data-tilt>
+          <h3>Tentier Program Lecturer</h3>
+          <div class="exp-org">Faculty of Information Technology Student Executive Board (BEM FTI), Tarumanagara University</div>
+          <div class="exp-courses">CALCULUS, ALGEBRA &amp; DISCRETE MATHEMATICS</div>
+          <ul>
+            <li>Conducted review sessions for final exam preparation.</li>
+            <li>Explained difficult concepts and guided students through practice problems.</li>
+            <li>Answered students' questions and provided individualized support.</li>
+          </ul>
+          <div class="cert-row">
+            <div class="cert-chip tone-c" data-pdf="certificates/SKPI_TentierGJ2526_HannahLarissaHalim.pdf">
+              <span class="c-title">Tentier Certificate [Calculus]</span>
+              <span class="c-date">November 2025</span>
+            </div>
+
+            <div class="cert-chip tone-d" data-pdf="certificates/SKPI_TentierGN2526_HannahLarissaHalim.pdf">
+              <span class="c-title">Tentier Certificate [Algebra & Discrete Mathematics]</span>
+              <span class="c-date">June 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section class="panel" id="projects">
+
+    <!-- dekorasi -->
+    <div class="deco-shapes" aria-hidden="true">
+      <div class="deco-circle dc1"></div>
+      <div class="deco-circle dc2"></div>
+      <span class="deco-star ds1">✦</span>
+      <span class="deco-star ds2">✧</span>
+    </div>
+
+    <div class="section-head reveal">
+      <h2>Things We Built Instead of Sleeping.</h2>
+      <p>Mostly university projects. The fun stuff is still in development :3</p>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <!-- HopOnJKT -->
+      <div class="project-window-outer">
+        <div class="project-window reveal tone-b" data-tilt data-link="https://github.com/HannahLarissaHalim/HopOnJKT">
+
+          <div class="window-bar">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-url">localhost:3000</span>
+          </div>
+
+          <div class="window-preview">
+            <span class="preview-number">01</span>
+            <span class="preview-label">flutter mobile app</span>
+            <span class="preview-sub">digital train ticketing</span>
+          </div>
+
+          <div class="window-body">
+            <span class="eyebrow">project_01</span>
+
+            <h3>HopOnJKT</h3>
+
+            <p class="desc">
+              A mobile ticketing application with authentication,
+              payment PIN, QR tickets, and order history.
+            </p>
+
+            <div class="tags">
+              <span>Dart</span>
+              <span>Flutter</span>
+              <span>Firebase</span>
+            </div>
+
+            <div class="gh-link">
+              open github <span class="arrow">↗</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FTEat -->
+      <div class="project-window-outer">
+        <div class="project-window reveal tone-a" data-tilt data-link="https://github.com/HannahLarissaHalim/UAS-FrontEnd-Kelompok6">
+
+          <div class="window-bar">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-url">localhost:3000</span>
+          </div>
+
+          <div class="window-preview">
+            <span class="preview-number">02</span>
+            <span class="preview-label">full-stack web app</span>
+            <span class="preview-sub">food ordering system</span>
+          </div>
+
+          <div class="window-body">
+
+            <span class="eyebrow">project_02</span>
+
+            <h3>FTEat</h3>
+
+            <p class="desc">
+              A food ordering platform for the Engineering Faculty canteen
+              featuring authentication and ordering workflows.
+            </p>
+
+            <div class="tags">
+              <span>Express.js</span>
+              <span>Next.js</span>
+              <span>MongoDB</span>
+            </div>
+
+            <div class="gh-link">
+              open github <span class="arrow">↗</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HomaSync -->
+      <div class="project-window-outer">
+        <div class="project-window reveal tone-d" data-tilt data-link="https://github.com/gromx-log/HomaSync-Prototype">
+
+          <div class="window-bar">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-url">localhost:3000</span>
+          </div>
+
+          <div class="window-preview">
+            <span class="preview-number">03</span>
+            <span class="preview-label">capstone project</span>
+            <span class="preview-sub">digital registration system</span>
+          </div>
+
+          <div class="window-body">
+
+            <span class="eyebrow">project_03</span>
+
+            <h3>HomaSync (prototype)</h3>
+
+            <p class="desc">
+              A web application that digitizes Puja Api Homa registration,
+              donor records, and PDF generation.
+            </p>
+
+            <div class="tags">
+              <span>Node.js</span>
+              <span>Next.js</span>
+              <span>Supabase</span>
+            </div>
+
+            <div class="gh-link">
+              open github <span class="arrow">↗</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Spoiler Detection -->
+      <div class="project-window-outer">
+        <div class="project-window reveal tone-c" data-tilt data-link="https://github.com/HannahLarissaHalim/NLP-Kelompok3-Klasifikasi-Spoiler">
+
+          <div class="window-bar">
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-url">localhost:3000</span>
+          </div>
+
+          <div class="window-preview">
+            <span class="preview-number">04</span>
+            <span class="preview-label">natural language processing</span>
+            <span class="preview-sub">comparing models</span>
+          </div>
+
+          <div class="window-body">
+
+            <span class="eyebrow">project_04</span>
+
+            <h3>Spoiler Detection</h3>
+
+            <p class="desc">
+              A spoiler detection system for Indonesian Goodreads reviews,
+              comparing SVM, Random Forest, XGBoost, BiLSTM, IndoBERT,
+              and XLM-R models.
+            </p>
+
+            <div class="tags">
+              <span>Python</span>
+              <span>Machine Learning</span>
+              <span>Transformers</span>
+            </div>
+
+            <div class="gh-link">
+              open github <span class="arrow">↗</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="panel" id="contact">
+    <div class="contact-wrap reveal">
+      <h2 class="contact-heading">Ping Me! :D</h2>
+      <p class="contact-sub">Internships, freelance work, or something we could build together.</p>
+    </div>
+
+    <!-- dipisah dari contact-wrap biar lebar penuh kayak project-grid, gak nyisain ruang kosong sebelahnya -->
+    <div class="contact-icons reveal">
+      <a href="mailto:hannahlarissahalim2@gmail.com" class="contact-icon-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+        <span class="ci-label">Email</span>
+        <span class="ci-value">hannahlarissahalim@gmail.com</span>
+      </a>
+      <a href="https://github.com/HannahLarissaHalim" target="_blank" rel="noopener" class="contact-icon-card">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.9 5.3.9 11.6c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.6v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.4 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.7 1 .7 2v3c0 .4.2.7.8.6 4.5-1.5 7.7-5.7 7.7-10.7C23.1 5.3 18.3.5 12 .5Z"/></svg>
+        <span class="ci-label">GitHub</span>
+        <span class="ci-value">HannahLarissaHalim</span>
+      </a>
+      <!-- 
+      <a href="https://linkedin.com/" target="_blank" rel="noopener" class="contact-icon-card">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 20.4H3.6V9H7v11.4Z"/></svg>
+        <span class="ci-label">LinkedIn</span>
+        <span class="ci-value">/in/placeholder</span>
+      </a>
+      --> 
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Hannah Larissa Halim</span>
+</footer>
+
+<!-- file javascript terpisah, semua logic ada di sini -->
+<script src="script.js" defer></script>
+</body>
+</html>

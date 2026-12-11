@@ -1,439 +1,331 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Hannah Larissa Halim | Portofolio </title>
-<meta name="description" content="Portfolio of Hannah Larissa Halim, a fifth-semester Informatics Engineering student at Universitas Tarumanagara">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- font dari google fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Hannah Larissa Halim | Portfolio</title>
 
-<!-- file css terpisah, semua styling ada di sini -->
-<link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="Portfolio of Hannah Larissa Halim, Informatics Engineering student.">
 
-<!-- three.js dipakai buat bentuk 3d yang melayang di halaman home -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700;1,800&family=Nunito:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<!-- kursor custom yang ngikutin mouse -->
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-
-<!-- wadah kosong buat angka biner/bintang yang melayang di background, diisi otomatis lewat script.js -->
-<div class="float-bg" id="floatBg"></div>
-
-<!-- navigasi atas -->
-<header>
-  <nav class="tabs" id="tabs">
-
-    <button class="menu-toggle" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <div class="tab-menu" id="tabMenu">
-        <button data-target="home" class="active">Home</button>
-        <button data-target="experience">Experience</button>
-        <button data-target="projects">Projects</button>
-        <button data-target="contact">Contact</button>
-
-        <div class="tab-underline" id="underline"></div>
+    <!-- Background -->
+    <div class="landscape" aria-hidden="true">
+        <div class="sky-glow"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+        <div class="cloud cloud-four"></div>
+        <div class="cloud cloud-five"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-middle"></div>
+        <div class="hill hill-front"></div>
+        <div class="grass-texture"></div>
     </div>
 
-</nav>
-</header>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="screen-texture" aria-hidden="true"></div>
 
-<!-- isi halaman, satu halaman panjang yang bisa di scroll -->
-<main>
+    <!-- Navbar -->
+    <header class="header">
+        <nav class="navbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
 
-  <!-- home -->
-  <section class="panel" id="home">
-    <div class="hero-inner">
-      <div class="hero-grid">
-
-        <div class="hero-text">
-          <div class="hero-intro">
-
-              <div class="terminal-intro">
-                  <p class="linux-prompt">
-
-                      <span class="prompt-user">hannah@portfolio</span>
-
-                      <span class="prompt-location">:~$</span>
-
-                      <span class="command-wrapper">
-                          <span class="typed-command">whoami</span>
-                      </span>
-
-                      <span class="terminal-cursor">▋</span>
-
-                  </p>
-              </div>
-
-              <div class="hero-title">
-                  <h1 class="name">
-                      Hannah Larissa
-                      <span>Halim</span>
-                  </h1>
-              </div>
-
-          </div>
-          <p class="role-line">
-            I'm a fifth-semester Informatics Engineering student who enjoys building web applications
-            and is currently working toward a career in full-stack development while exploring AI engineering.
-          </p>
-
-          <div class="hero-actions">
-            <div class="resume-trigger">
-              <!-- tombol bintang, klik buat buka resume.pdf di tab baru -->
-              <button class="star-btn" id="resumeStarBtn" aria-label="Open résumé PDF">
-                <span class="ring r1"></span>
-                <span class="ring r2"></span>
-                <span class="star-icon">★</span>
-              </button>
-              <span class="resume-label">Tap the star to open my CV</span>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
             </div>
-            <button class="btn" data-target="projects">See Projects</button>
-          </div>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+                <span class="toggle-thumb"></span>
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home -->
+        <section class="hero container" id="home">
+            <div class="hero-content">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span>hannah@portfolio</span>
+
+                        <div class="window-controls" aria-hidden="true">
+                            <span>−</span>
+                            <span>×</span>
+                        </div>
+                    </div>
+
+                    <div class="terminal-body">
+                        <form id="terminalForm">
+                            <label for="terminalInput"> hannah@portfolio:~$ </label>
+                            <input type="text" id="terminalInput" aria-label="Terminal command" autocomplete="off" spellcheck="false">
+                        </form>
+
+                        <div id="terminalOutput"
+                            aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="hero-intro" id="heroIntro">
+                    <p class="intro-label"> Hi, my name is </p>
+
+                    <h1 class="hero-name">
+                        <span>Hannah Larissa</span>
+                        <span>Halim</span>
+                    </h1>
+
+                    <p class="hero-description"> Sixth-semester Informatics Engineering student </p>
+
+                    <a class="resume-link" id="resumeLink" href="documents/CV.pdf" target="_blank" rel="noopener noreferrer">
+                        <span class="resume-star">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <path d="M50 5 L64 35 L97 40 L73 63 L79 96 L50 80 L21 96 L27 63 L3 40 L36 35 Z" fill="currentColor" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+
+                        <span class="resume-text">
+                            <strong>View my CV</strong>
+                            <small>Click the star to open my CV.</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Computer -->
+            <div class="computer-area">
+                <div class="computer">
+                    <div class="computer-monitor">
+                        <span class="sticker bunny-sticker" aria-hidden="true"><svg viewBox="0 0 120 140"><g stroke-linejoin="round"><path d="M31 64 C18 42 14 8 30 6 C47 3 51 35 54 51 L67 51 C69 29 76 2 91 7 C107 12 97 47 89 65 C108 76 114 96 103 114 C91 135 29 135 16 114 C4 95 12 76 31 64Z" fill="white" stroke="white" stroke-width="12"/><g fill="#fffafc" stroke="#b6a6cb" stroke-width="2.5"><ellipse cx="35" cy="38" rx="15" ry="33" transform="rotate(-12 35 38)"/><ellipse cx="83" cy="38" rx="15" ry="33" transform="rotate(12 83 38)"/><ellipse cx="60" cy="94" rx="47" ry="35"/></g><g fill="#ff9acb"><ellipse cx="35" cy="36" rx="7" ry="23" transform="rotate(-12 35 36)"/><ellipse cx="83" cy="36" rx="7" ry="23" transform="rotate(12 83 36)"/><ellipse cx="31" cy="103" rx="10" ry="6"/><ellipse cx="89" cy="103" rx="10" ry="6"/></g><g fill="#30263e"><ellipse cx="42" cy="90" rx="4.5" ry="6"/><ellipse cx="78" cy="90" rx="4.5" ry="6"/></g><path d="M55 99 Q60 94 65 99 Q60 105 55 99Z" fill="#ff75b6"/><path d="M60 103 V106 Q54 113 50 106 M60 106 Q66 113 70 106" fill="none" stroke="#59425e" stroke-width="2.2"/><path d="M79 62 Q62 48 64 64 Q65 77 79 68 Q95 79 96 65 Q97 50 79 62Z" fill="#ff49a5" stroke="#ce267d" stroke-width="2"/><circle cx="80" cy="65" r="5" fill="#ff91c9"/></g></svg></span>
+                        <div class="monitor-bezel">
+                            <button class="monitor-screen" id="aboutButton" aria-label="Open About Me">
+                                <span class="screen-directory"> C:\ABOUT_ME </span>
+                                <strong> About<br>Me.exe </strong>
+                                <span class="screen-prompt">
+                                    Click to open<span class="blink">_</span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="monitor-bottom">
+                            <div class="speaker-grill">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+
+                            <div class="power-controls">
+                                <span class="power-light"></span>
+                                <span class="power-button">⏻</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-neck"></div>
+                    <div class="monitor-stand"></div>
+                    <div class="computer-accessories">
+                        <div class="keyboard" id="keyboard"
+                            aria-hidden="true"></div>
+
+                        <div class="mouse" aria-hidden="true">
+                            <span class="mouse-wheel"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section container" id="experience">
+            <div class="section-heading reveal">
+                <h2>Job Experience</h2>
+            </div>
+
+            <div class="teaching-grid" id="teachingGrid"></div>
+
+            <!-- Certificates -->
+            <div class="certificate-section reveal">
+                <div class="certificate-folder">
+                    <div class="folder-tab"> Certificates </div>
+                    <div class="certificate-papers" id="certificatePapers"></div>
+                    <div class="folder-front">
+                        <span class="sticker folder-sticker" aria-hidden="true">🍒</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section container" id="projects">
+            <div class="section-heading reveal">
+                <h2>Projects</h2>
+                <p>
+                    Mostly university projects.
+                    The fun stuff is still in development :3
+                </p>
+            </div>
+
+            <div class="bookshelf reveal">
+                <span class="sticker cd-sticker"
+                    aria-hidden="true">💿</span>
+
+                <span class="sticker shelf-star"
+                    aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8 L64 35 L94 40 L73 63 L79 92 L50 78 L21 92 L27 63 L6 40 L36 35Z" fill="#ffed00" stroke="white" stroke-width="7" stroke-linejoin="round"/><path d="M39 34 L48 17" stroke="#fffba0" stroke-width="4" stroke-linecap="round"/></svg></span>
+
+                <span class="sticker shelf-sparkle"
+                    aria-hidden="true">✦</span>
+
+                <div class="shelf-interior">
+
+                    <div class="books" id="books"></div>
+
+                    <!-- Sunflower Arrangement -->
+                    <div class="flower-arrangement"
+                        aria-hidden="true">
+
+                        <svg viewBox="0 0 240 320">
+                            <defs>
+                                <g id="sunflower">
+                                    <g fill="#fbd844"
+                                        stroke="#dca329"
+                                        stroke-width="1.3">
+
+                                        <ellipse cy="-30" rx="10" ry="22"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(30)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(60)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(90)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(120)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(150)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(180)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(210)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(240)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(270)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(300)"/>
+                                        <ellipse cy="-30" rx="10" ry="22" transform="rotate(330)"/>
+                                    </g>
+
+                                    <circle r="27" fill="#875026" stroke="#ac7434" stroke-width="4"/>
+                                    <circle r="19" fill="#603c22"/>
+
+                                    <g fill="#c59549">
+                                        <circle cx="-8" cy="-9" r="2"/>
+                                        <circle cx="8" cy="-8" r="2"/>
+                                        <circle cx="0" cy="0" r="2"/>
+                                        <circle cx="-10" cy="7" r="2"/>
+                                        <circle cx="9" cy="10" r="2"/>
+                                        <circle cx="0" cy="15" r="2"/>
+                                        <circle cx="0" cy="-16" r="2"/>
+                                    </g>
+                                </g>
+                            </defs>
+
+                            <g fill="none" stroke="#507c37" stroke-width="6" stroke-linecap="round">
+                                <path d="M116 265 Q85 170 58 104"/>
+                                <path d="M120 265 Q132 145 128 57"/>
+                                <path d="M126 265 Q160 190 190 120"/>
+                            </g>
+
+                            <g fill="#79a747" stroke="#507c37" stroke-width="2">
+                                <path d="M99 220 Q36 217 35 165 Q92 169 99 220"/>
+                                <path d="M119 200 Q165 151 184 175 Q162 218 119 200"/>
+                                <path d="M141 226 Q202 197 209 222 Q184 259 141 226"/>
+                                <path d="M115 155 Q65 152 73 121 Q109 121 115 155"/>
+                            </g>
+
+                            <use href="#sunflower" transform="translate(58 104) rotate(-12) scale(.75)"/>
+                            <use href="#sunflower" transform="translate(128 57) scale(.95)"/>
+                            <use href="#sunflower" transform="translate(190 120) rotate(15) scale(.65)"/>
+                            <path d="M66 251 L82 312 L164 312 L180 251 Z" fill="#d99c70" stroke="#a96d48" stroke-width="3"/>
+                            <rect x="59" y="242" width="128" height="20" rx="5" fill="#efb78b" stroke="#a96d48" stroke-width="3"/>
+                            <path d="M81 280 H165" stroke="#f7d7a6" stroke-width="6"/>
+                            <path d="M81 291 H165" stroke="#f7d7a6" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="shelf-board"></div>
+            </div>
+
+            <p class="interaction-hint"> Pick a book to explore a project. </p>
+        </section>
+
+        <!-- Contact -->
+        <section class="section container contact-section" id="contact">
+            <div class="section-heading reveal"> <h2>Ping Me! :D</h2> </div>
+
+            <div class="envelope-area reveal">
+                <button class="envelope" id="envelope" aria-label="Open contact letter">
+                    <span class="envelope-back"></span>
+
+                    <span class="envelope-letter">
+                        <strong>To you,</strong>
+                        <span>Let's get in touch!</span>
+                        <span>With love, Hannah</span>
+                    </span>
+
+                    <span class="envelope-left"></span>
+                    <span class="envelope-right"></span>
+                    <span class="envelope-bottom"></span>
+                    <span class="envelope-flap"></span>
+                    <span class="wax-seal">H</span>
+
+                    <span class="postage-stamp">
+                        <span>✉</span>
+                        <small>POST</small>
+                    </span>
+
+                    <span class="sticker mail-sticker" aria-hidden="true">💌</span>
+                </button>
+            </div>
+
+            <p class="interaction-hint"> Click for contact information. </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="taskbar">
+        <div class="taskbar-left">
+            <a class="home-button" href="#home" aria-label="Back to top">↑</a>
+            <span class="taskbar-window"> Portfolio.exe </span>
         </div>
 
-        <!-- kartu kode kecil di samping nama, isinya status hannah sekarang, kayak file .js -->
-        <div class="status-card-wrap">
-          <div class="orbit-ring" aria-hidden="true"></div>
-          <span class="deco-star s1" aria-hidden="true">✦</span>
-          <span class="deco-star s2" aria-hidden="true">✧</span>
-          <div class="status-card" data-tilt>
-            <div class="status-card-bar">
-              <span class="status-dot dot-a"></span>
-              <span class="status-dot dot-b"></span>
-              <span class="status-dot dot-c"></span>
-              <span class="status-filename">status.js</span>
+        <p class="copyright"> © 2026 Hannah Larissa Halim </p>
+
+        <div class="system-tray">
+            <span class="connection-indicator"></span>
+            <div class="clock">
+                <time id="clockTime"></time>
+                <span id="clockDate"></span>
             </div>
-            <pre class="status-code"><code><span class="tok-kw">const</span> <span class="tok-var">hannahStatus</span> <span class="tok-op">=</span> <span class="tok-brace">{</span>
-  <span class="tok-key">building</span><span class="tok-op">:</span> <span class="tok-str">"Personal Projects"</span><span class="tok-punc">,</span>
-  <span class="tok-key">learning</span><span class="tok-op">:</span> <span class="tok-str">"System Design"</span><span class="tok-punc">,</span>
-  <span class="tok-key">exploring</span><span class="tok-op">:</span> <span class="tok-bracket">[</span>
-    <span class="tok-str">"Deep Learning"</span>,
-    <span class="tok-str">"Natural Language Processing"</span>,
-    <span class="tok-str">"Computer Vision"</span>
-  <span class="tok-bracket">]</span>
-<span class="tok-brace">}</span><span class="tok-punc">;</span>
-</code></pre>
-          </div>
+        </div>
+    </footer>
+
+    <!-- Dialog -->
+    <dialog class="modal" id="modal">
+        <div class="modal-header">
+            <span id="modalTitle"> Portfolio.exe </span>
+            <button id="modalClose" aria-label="Close dialog"> × </button>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- experience -->
-  <section class="panel" id="experience">
-    <!-- simbol matematika yang melayang pelan di belakang, dekorasi aja -->
-    <div class="floaty-symbols" aria-hidden="true">
-      <span style="left:6%; top:10%;">∑</span>
-      <span style="left:88%; top:16%;">π</span>
-      <span style="left:92%; top:60%;">√</span>
-      <span style="left:4%; top:70%;">{ }</span>
-      <span style="left:50%; top:4%;">∞</span>
-    </div>
-
-    <div class="section-head reveal">
-      <h2>TA for three courses, around 150 students.</h2>
-      <p>Tap a certificate to preview it.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-line"></div>
-
-      <div class="timeline-item reveal" data-tone="a">
-        <div class="timeline-node"></div>
-        <div class="timeline-date">August 2025 — June 2026</div>
-        <div class="timeline-card" data-tilt>
-          <h3>Teaching Assistant</h3>
-          <div class="exp-org">Informatics Engineering Department, Tarumanagara University</div>
-          <div class="exp-courses">CALCULUS, ALGEBRA &amp; DISCRETE MATHEMATICS, NUMERICAL METHOD</div>
-          <ul>
-            <li>Conducted lab sessions based on lecture materials.</li>
-            <li>Prepared lab exercises and quizzes to reinforce key concepts.</li>
-            <li>Evaluated students' lab work and quizzes, providing constructive feedback.</li>
-            <li>Guided students in solving problems and understanding difficult concepts.</li>
-          </ul>
-          <div class="cert-row">
-            <div class="cert-chip tone-a" data-pdf="certificates/SKPI_AsdosGJ2526_535240015.pdf">
-              <span class="c-title">TA Certificate [Calculus]</span>
-              <span class="c-date">August 2025 — December 2025</span>
-            </div>
-
-            <div class="cert-chip tone-b" data-pdf="certificates/SKPI_AsdosGN2526_535240015.pdf">
-              <span class="c-title">TA Certificate [Algebra & Discrete Mathematics and Numerical Method]</span>
-              <span class="c-date">February 2026 — June 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal" data-tone="c">
-        <div class="timeline-node"></div>
-        <div class="timeline-date">Nov 2025, Jun 2026</div>
-        <div class="timeline-card" data-tilt>
-          <h3>Tentier Program Lecturer</h3>
-          <div class="exp-org">Faculty of Information Technology Student Executive Board (BEM FTI), Tarumanagara University</div>
-          <div class="exp-courses">CALCULUS, ALGEBRA &amp; DISCRETE MATHEMATICS</div>
-          <ul>
-            <li>Conducted review sessions for final exam preparation.</li>
-            <li>Explained difficult concepts and guided students through practice problems.</li>
-            <li>Answered students' questions and provided individualized support.</li>
-          </ul>
-          <div class="cert-row">
-            <div class="cert-chip tone-c" data-pdf="certificates/SKPI_TentierGJ2526_HannahLarissaHalim.pdf">
-              <span class="c-title">Tentier Certificate [Calculus]</span>
-              <span class="c-date">November 2025</span>
-            </div>
-
-            <div class="cert-chip tone-d" data-pdf="certificates/SKPI_TentierGN2526_HannahLarissaHalim.pdf">
-              <span class="c-title">Tentier Certificate [Algebra & Discrete Mathematics]</span>
-              <span class="c-date">June 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- projects -->
-  <section class="panel" id="projects">
-
-    <!-- dekorasi -->
-    <div class="deco-shapes" aria-hidden="true">
-      <div class="deco-circle dc1"></div>
-      <div class="deco-circle dc2"></div>
-      <span class="deco-star ds1">✦</span>
-      <span class="deco-star ds2">✧</span>
-    </div>
-
-    <div class="section-head reveal">
-      <h2>Things We Built Instead of Sleeping.</h2>
-      <p>Mostly university projects. The fun stuff is still in development :3</p>
-    </div>
-
-    <div class="project-grid" id="projectGrid">
-
-      <!-- HopOnJKT -->
-      <div class="project-window-outer">
-        <div class="project-window reveal tone-b" data-tilt data-link="https://github.com/HannahLarissaHalim/HopOnJKT">
-
-          <div class="window-bar">
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-url">localhost:3000</span>
-          </div>
-
-          <div class="window-preview">
-            <span class="preview-number">01</span>
-            <span class="preview-label">flutter mobile app</span>
-            <span class="preview-sub">digital train ticketing</span>
-          </div>
-
-          <div class="window-body">
-            <span class="eyebrow">project_01</span>
-
-            <h3>HopOnJKT</h3>
-
-            <p class="desc">
-              A mobile ticketing application with authentication,
-              payment PIN, QR tickets, and order history.
-            </p>
-
-            <div class="tags">
-              <span>Dart</span>
-              <span>Flutter</span>
-              <span>Firebase</span>
-            </div>
-
-            <div class="gh-link">
-              open github <span class="arrow">↗</span>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      <!-- FTEat -->
-      <div class="project-window-outer">
-        <div class="project-window reveal tone-a" data-tilt data-link="https://github.com/HannahLarissaHalim/UAS-FrontEnd-Kelompok6">
-
-          <div class="window-bar">
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-url">localhost:3000</span>
-          </div>
-
-          <div class="window-preview">
-            <span class="preview-number">02</span>
-            <span class="preview-label">full-stack web app</span>
-            <span class="preview-sub">food ordering system</span>
-          </div>
-
-          <div class="window-body">
-
-            <span class="eyebrow">project_02</span>
-
-            <h3>FTEat</h3>
-
-            <p class="desc">
-              A food ordering platform for the Engineering Faculty canteen
-              featuring authentication and ordering workflows.
-            </p>
-
-            <div class="tags">
-              <span>Express.js</span>
-              <span>Next.js</span>
-              <span>MongoDB</span>
-            </div>
-
-            <div class="gh-link">
-              open github <span class="arrow">↗</span>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      <!-- HomaSync -->
-      <div class="project-window-outer">
-        <div class="project-window reveal tone-d" data-tilt data-link="https://github.com/gromx-log/HomaSync-Prototype">
-
-          <div class="window-bar">
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-url">localhost:3000</span>
-          </div>
-
-          <div class="window-preview">
-            <span class="preview-number">03</span>
-            <span class="preview-label">capstone project</span>
-            <span class="preview-sub">digital registration system</span>
-          </div>
-
-          <div class="window-body">
-
-            <span class="eyebrow">project_03</span>
-
-            <h3>HomaSync (prototype)</h3>
-
-            <p class="desc">
-              A web application that digitizes Puja Api Homa registration,
-              donor records, and PDF generation.
-            </p>
-
-            <div class="tags">
-              <span>Node.js</span>
-              <span>Next.js</span>
-              <span>Supabase</span>
-            </div>
-
-            <div class="gh-link">
-              open github <span class="arrow">↗</span>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Spoiler Detection -->
-      <div class="project-window-outer">
-        <div class="project-window reveal tone-c" data-tilt data-link="https://github.com/HannahLarissaHalim/NLP-Kelompok3-Klasifikasi-Spoiler">
-
-          <div class="window-bar">
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-dot"></span>
-            <span class="window-url">localhost:3000</span>
-          </div>
-
-          <div class="window-preview">
-            <span class="preview-number">04</span>
-            <span class="preview-label">natural language processing</span>
-            <span class="preview-sub">comparing models</span>
-          </div>
-
-          <div class="window-body">
-
-            <span class="eyebrow">project_04</span>
-
-            <h3>Spoiler Detection</h3>
-
-            <p class="desc">
-              A spoiler detection system for Indonesian Goodreads reviews,
-              comparing SVM, Random Forest, XGBoost, BiLSTM, IndoBERT,
-              and XLM-R models.
-            </p>
-
-            <div class="tags">
-              <span>Python</span>
-              <span>Machine Learning</span>
-              <span>Transformers</span>
-            </div>
-
-            <div class="gh-link">
-              open github <span class="arrow">↗</span>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- contact -->
-  <section class="panel" id="contact">
-    <div class="contact-wrap reveal">
-      <h2 class="contact-heading">Ping Me! :D</h2>
-      <p class="contact-sub">Internships, freelance work, or something we could build together.</p>
-    </div>
-
-    <!-- dipisah dari contact-wrap biar lebar penuh kayak project-grid, gak nyisain ruang kosong sebelahnya -->
-    <div class="contact-icons reveal">
-      <a href="mailto:hannahlarissahalim2@gmail.com" class="contact-icon-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
-        <span class="ci-label">Email</span>
-        <span class="ci-value">hannahlarissahalim@gmail.com</span>
-      </a>
-      <a href="https://github.com/HannahLarissaHalim" target="_blank" rel="noopener" class="contact-icon-card">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.9 5.3.9 11.6c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.6v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.4 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.7 1 .7 2v3c0 .4.2.7.8.6 4.5-1.5 7.7-5.7 7.7-10.7C23.1 5.3 18.3.5 12 .5Z"/></svg>
-        <span class="ci-label">GitHub</span>
-        <span class="ci-value">HannahLarissaHalim</span>
-      </a>
-      <!-- 
-      <a href="https://linkedin.com/" target="_blank" rel="noopener" class="contact-icon-card">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 20.4H3.6V9H7v11.4Z"/></svg>
-        <span class="ci-label">LinkedIn</span>
-        <span class="ci-value">/in/placeholder</span>
-      </a>
-      --> 
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <span>© 2026 Hannah Larissa Halim</span>
-</footer>
-
-<!-- file javascript terpisah, semua logic ada di sini -->
-<script src="script.js" defer></script>
+        <div class="modal-content" id="modalContent"></div>
+    </dialog>
 </body>
 </html>

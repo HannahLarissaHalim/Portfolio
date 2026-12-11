@@ -62,17 +62,11 @@ function createParticles() {
 
     const fragment = document.createDocumentFragment();
 
-    const symbols = ["✦", "✧", "★", "⋆"];
-
     for (let i = 0; i < 45; i++) {
         const star = document.createElement("span");
 
         star.className = "particle-star";
-
-        star.textContent = symbols[
-            Math.floor(Math.random() * symbols.length)
-        ];
-
+        star.textContent = "★";
         star.style.left = `${Math.random() * 100}%`;
         star.style.top = `${Math.random() * 100}%`;
 
@@ -511,7 +505,115 @@ function renderTeachingCards() {
 }
 
 const teachingFinalStyle = document.createElement("style");
-teachingFinalStyle.textContent = `#experience .experience-heading{display:none!important}.teaching-card,.teaching-card-inner,.teaching-face,.teaching-card-header{overflow:visible!important}.teaching-card{min-height:420px}.teaching-card .teaching-card-header{position:relative;padding:18px 20px;min-height:76px;font-size:clamp(1.25rem,1.7vw,1.65rem);border-radius:9px 9px 0 0}.teaching-card .teaching-sticker{position:absolute!important;display:block;top:-26px!important;right:-18px!important;width:64px;height:64px;z-index:20;pointer-events:none;line-height:0;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25));transition:transform .25s}.teaching-sticker svg{display:block;width:100%;height:100%;overflow:visible}.teaching-card .sticker-0{transform:rotate(12deg)}.teaching-card .sticker-1{transform:rotate(-8deg)}.teaching-card .sticker-2{width:76px;transform:rotate(8deg)}.teaching-card:hover .teaching-sticker{transform:rotate(0) scale(1.12)}.teaching-card .semester-info h3{font-size:1rem;margin:0;line-height:1.5}.teaching-duration{font-size:.85rem;margin:4px 0 0}.semester-info{margin-bottom:22px}.teaching-card .teaching-back .teaching-card-body{overflow:visible!important}.teaching-card .teaching-back .responsibility-heading{font-family:var(--font-body);font-size:1.15rem;font-weight:800;margin:0 0 14px!important}.teaching-card .teaching-back .responsibility-list{list-style:disc;padding-left:20px;margin:0!important}.teaching-card .teaching-back .responsibility-list li{font-size:1.05rem;line-height:1.5;margin:0 0 12px;padding-left:2px}.teaching-card .responsibility-list li::before{content:none!important}.teaching-card .flip-button{margin-top:auto}`;
+teachingFinalStyle.textContent = `
+    #experience .experience-heading {
+        display: none !important;
+    }
+
+    .teaching-card, .teaching-card-inner, .teaching-face, .teaching-card-header {
+        overflow: visible !important;
+    }
+
+    .teaching-card {
+        min-height: 420px;
+    }
+
+    .teaching-card .teaching-card-header {
+        position: relative;
+        padding: 18px 20px;
+        min-height: 76px;
+        font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+        border-radius: 9px 9px 0 0;
+    }
+
+    .teaching-card .teaching-sticker {
+        position: absolute !important;
+        display: block;
+        top: -26px !important;
+        right: -18px !important;
+        width: 64px;
+        height: 64px;
+        z-index: 20;
+        pointer-events: none;
+        line-height: 0;
+        filter: drop-shadow(3px 4px 0 rgba(0,0,0,.25));
+        transition: transform .25s;
+    }
+
+    .teaching-sticker svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .teaching-card .sticker-0 {
+        transform: rotate(12deg);
+    }
+
+    .teaching-card .sticker-1 {
+        transform: rotate(-8deg);
+    }
+
+    .teaching-card .sticker-2 {
+        width: 76px;
+        transform: rotate(8deg);
+    }
+
+    .teaching-card:hover .teaching-sticker {
+        transform: rotate(0) scale(1.12);
+    }
+
+    .teaching-card .semester-info h3{
+        font-size:1.2rem;
+        font-weight:700;
+        margin:0;
+        line-height:1.5
+    }
+
+    .teaching-duration {
+        font-size: 1.05rem;
+        font-weight: 400;
+        line-height: 1.5;
+        margin: 4px 0 0;
+    }
+
+    .semester-info {
+        margin-bottom:0;
+    }
+
+    .teaching-card .teaching-back .teaching-card-body {
+        overflow: visible !important;
+    }
+
+    .teaching-card .teaching-back .responsibility-heading {
+        font-family: var(--font-body);
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin: 0 0 14px !important;
+    }
+
+    .teaching-card .teaching-back .responsibility-list {
+        list-style: disc;
+        padding-left: 20px;
+        margin: 0 !important;
+    }
+
+    .teaching-card .teaching-back .responsibility-list li {
+        font-size: 1.05rem;
+        line-height: 1.5;
+        margin: 0 0 12px;
+        padding-left: 2px;
+    }
+
+    .teaching-card .responsibility-list li::before {
+        content: none !important;
+    }
+
+    .teaching-card .flip-button {
+        margin-top: auto
+    }
+`;
 document.head.appendChild(teachingFinalStyle);
 const experienceSection = document.getElementById("experience");
 if (experienceSection && !experienceSection.querySelector(".section-heading")) {

@@ -1860,7 +1860,8 @@ main {
     background-color: var(--book-color);
     border: 3px solid var(--book-border);
     border-radius: 10px 14px 4px 4px;
-    color: var(--book-ink);
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #000, -1px -1px 1px #0008;
     box-shadow: inset 6px 0 0 #ffffff20, inset -9px 0 0 #00000018, 4px 0 0 var(--book-border);
     transform-origin: bottom center;
     transition: transform .35s, filter .3s;
